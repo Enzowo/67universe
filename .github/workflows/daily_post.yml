@@ -9,8 +9,8 @@ on:
         default: true
         type: boolean
   # 试跑确认没问题后，取消下面两行注释（每天 UTC 00:00 / 北京时间 08:00）
-  # schedule:
-  #   - cron: "0 0 * * *"
+   schedule:
+     - cron: "0 0 * * *"
 
 permissions:
   contents: write
