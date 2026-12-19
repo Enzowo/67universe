@@ -1,0 +1,61 @@
+name: Daily Marvel Character Post
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "仅试跑预览（不更新角色进度）"
+        required: false
+        default: true
+        type: boolean
+  # 试跑确认没问题后，取消下面两行注释（每天 UTC 00:00 / 北京时间 08:00）
+  # schedule:
+  #   - cron: "0 0 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run daily post script
+        env:
+          DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python daily_post.py
+
+      - name: Upload preview artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-marvel-preview
+          path: output/
+          retention-days: 7
+
+      - name: Commit updated status
+        run: |
+          if git diff --quiet data/characters.json; then
+            echo "状态文件无变更，跳过提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/characters.json
+          git commit -m "chore: update delivered marvel character status"
+          git push
