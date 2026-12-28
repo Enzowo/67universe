@@ -110,9 +110,11 @@
     "appearances": 209,
     "first_appearance": "Mar-79",
     "year": "",
-    "status": "pending",
+    "status": "delivered",
     "tweet_id": null,
-    "posted_at": null
+    "posted_at": null,
+    "telegram_message_id": "11",
+    "delivered_at": "2026-12-28T04:16:29.840827+00:00"
   },
   {
     "index": 10,
