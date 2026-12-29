@@ -123,9 +123,11 @@
     "appearances": 296,
     "first_appearance": "Dec-73",
     "year": "",
-    "status": "pending",
+    "status": "delivered",
     "tweet_id": null,
-    "posted_at": null
+    "posted_at": null,
+    "telegram_message_id": "12",
+    "delivered_at": "2026-12-29T05:34:37.000120+00:00"
   },
   {
     "index": 11,
