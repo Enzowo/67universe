@@ -162,7 +162,7 @@
     "appearances": 346,
     "first_appearance": "Nov-86",
     "year": "",
-    "status": "pending",
+    "status": "skipped",
     "tweet_id": null,
     "posted_at": null
   },
@@ -173,9 +173,11 @@
     "appearances": 65,
     "first_appearance": "May-05",
     "year": "",
-    "status": "pending",
+    "status": "delivered",
     "tweet_id": null,
-    "posted_at": null
+    "posted_at": null,
+    "telegram_message_id": "15",
+    "delivered_at": "2027-01-01T04:56:51.824714+00:00"
   },
   {
     "index": 15,
